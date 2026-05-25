@@ -1,3 +1,7 @@
+// ============================================
+// МИР КАКТУСОВ - КОРЗИНА С LOCALSTORAGE
+// ============================================
+
 // Массив товаров
 let products = [
     {
@@ -32,8 +36,37 @@ let products = [
     }
 ];
 
-// Корзина
+// Корзина (загрузится из LocalStorage при старте)
 let cart = [];
+
+// ========== РАБОТА С LOCALSTORAGE ==========
+
+// Сохранение корзины в LocalStorage
+function saveCartToLocalStorage() {
+    localStorage.setItem("cactusCart", JSON.stringify(cart));
+    console.log("Корзина сохранена:", cart);
+}
+
+// Загрузка корзины из LocalStorage
+function loadCartFromLocalStorage() {
+    let savedCart = localStorage.getItem("cactusCart");
+    if (savedCart) {
+        try {
+            cart = JSON.parse(savedCart);
+            console.log("Корзина загружена из LocalStorage:", cart);
+        } catch (error) {
+            console.log("Ошибка загрузки корзины");
+            cart = [];
+        }
+    } else {
+        console.log("Сохраненная корзина не найдена");
+        cart = [];
+    }
+    // Обновляем отображение после загрузки
+    updateCartDisplay();
+}
+
+// ========== ФУНКЦИИ КОРЗИНЫ ==========
 
 // Функция добавления в корзину
 function addToCart(productId) {
@@ -61,6 +94,9 @@ function addToCart(productId) {
 
         // Обновляем корзину
         updateCartDisplay();
+        
+        // СОХРАНЯЕМ В LOCALSTORAGE
+        saveCartToLocalStorage();
 
         // Показываем сообщение
         alert(product.name + " добавлен в корзину!");
@@ -80,6 +116,10 @@ function removeFromCart(productId) {
 
     // Обновляем корзину
     updateCartDisplay();
+    
+    // СОХРАНЯЕМ В LOCALSTORAGE
+    saveCartToLocalStorage();
+    
     alert("Товар удален из корзины");
 }
 
@@ -101,9 +141,8 @@ function updateCartDisplay() {
 
     if (!cartContainer) return;
 
-
     if (cart.length === 0) {
-        cartContainer.innerHTML = "<p>Корзина пуста</p>";
+        cartContainer.innerHTML = '<div class="cart-empty">🛒 Корзина пуста<br>Добавьте товары!</div>';
         if (totalElement) totalElement.innerHTML = "Итого: 0 ₽";
         if (countElement) countElement.innerHTML = "0";
         return;
@@ -114,9 +153,11 @@ function updateCartDisplay() {
     for (let i = 0; i < cart.length; i++) {
         let item = cart[i];
         cartHTML = cartHTML + '<div class="cart-item">';
-        cartHTML = cartHTML + '<span>' + item.name + ' x ' + item.quantity + '</span>';
-        cartHTML = cartHTML + '<span>' + (item.price * item.quantity) + ' ₽</span>';
-        cartHTML = cartHTML + '<button onclick="removeFromCart(' + item.id + ')">Удалить</button>';
+        cartHTML = cartHTML + '<div class="cart-item-info">';
+        cartHTML = cartHTML + '<span class="cart-item-name">' + item.name + '</span>';
+        cartHTML = cartHTML + '<span class="cart-item-price">' + item.price + ' ₽ × ' + item.quantity + '</span>';
+        cartHTML = cartHTML + '</div>';
+        cartHTML = cartHTML + '<button class="remove-btn" onclick="removeFromCart(' + item.id + ')">Удалить</button>';
         cartHTML = cartHTML + '</div>';
     }
     cartContainer.innerHTML = cartHTML;
@@ -132,6 +173,8 @@ function updateCartDisplay() {
     }
     if (countElement) countElement.innerHTML = totalItems;
 }
+
+// ========== ФИЛЬТРАЦИЯ ==========
 
 // Функция фильтрации товаров
 function filterProducts(category) {
@@ -150,6 +193,8 @@ function filterProducts(category) {
     }
 }
 
+// ========== ОПЛАТА И ОЧИСТКА ==========
+
 // Функция оформления заказа
 function checkout() {
     if (cart.length === 0) {
@@ -163,6 +208,9 @@ function checkout() {
     // Очищаем корзину
     cart = [];
     updateCartDisplay();
+    
+    // СОХРАНЯЕМ ПУСТУЮ КОРЗИНУ В LOCALSTORAGE
+    saveCartToLocalStorage();
 }
 
 // Функция очистки корзины
@@ -170,16 +218,22 @@ function clearCart() {
     if (cart.length > 0) {
         cart = [];
         updateCartDisplay();
+        
+        // СОХРАНЯЕМ ПУСТУЮ КОРЗИНУ В LOCALSTORAGE
+        saveCartToLocalStorage();
+        
         alert("Корзина очищена");
     } else {
         alert("Корзина уже пуста");
     }
 }
 
+// ========== ЗАГРУЗКА СТРАНИЦЫ ==========
+
 // Загрузка страницы
 window.onload = function() {
-    // Обновляем корзину при загрузке
-    updateCartDisplay();
+    // ЗАГРУЖАЕМ КОРЗИНУ ИЗ LOCALSTORAGE
+    loadCartFromLocalStorage();
 
     // Находим все кнопки "Добавить в корзину"
     let addButtons = document.querySelectorAll(".add-to-cart");
@@ -212,4 +266,6 @@ window.onload = function() {
             filterProducts(category);
         };
     }
+    
+    console.log("Сайт загружен! LocalStorage готов к работе.");
 };
