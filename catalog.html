@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Виды кактусов - Каталог</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>🌵 Мир кактусов</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="catalog.html">Виды кактусов</a></li>
+            </ul>
+        </nav>
+        <div style="float: right;">
+            🛒 Корзина <span id="cart-count">0</span>
+        </div>
+    </header>
+
+    <hr>
+
+    <main>
+        <table width="100%" cellpadding="10">
+            <tr>
+                <td width="20%" valign="top">
+                    <div class="filter-section">
+                        <h3>Фильтр</h3>
+                        <button class="filter-btn" data-filter="all">Все</button><br>
+                        <button class="filter-btn" data-filter="opuntia">Опунция</button><br>
+                        <button class="filter-btn" data-filter="echinocactus">Эхинокактус</button><br>
+                        <button class="filter-btn" data-filter="mammillaria">Маммиллярия</button><br>
+                        <button class="filter-btn" data-filter="cereus">Цереус</button><br>
+                        <button class="filter-btn" data-filter="astrophytum">Астрофитум</button>
+                    </div>
+                </td>
+
+                <td width="50%" valign="top">
+                    <h2>Виды кактусов</h2>
+
+                    <!-- Товар 1: Опунция -->
+                    <div class="product-card" data-category="opuntia">
+                        <img src="https://irecommend.ru/sites/default/files/imagecache/copyright1/user-images/3183017/15fIw8C4f27vqAE1a2saQ.jpg" alt="Опунция" width="300">
+                        <h3>Опунция</h3>
+                        <p><i>Opuntia ficus-indica</i></p>
+                        <div class="price">1500 ₽</div>
+                        <button class="btn btn-success add-to-cart" data-id="1">Добавить в корзину</button>
+                        <p><a href="item.html?type=opuntia">Подробнее</a></p>
+                    </div>
+
+                    <!-- Товар 2: Эхинокактус -->
+                    <div class="product-card" data-category="echinocactus">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/Echinocactus_grusonii4.jpg/960px-Echinocactus_grusonii4.jpg?20130820175653" alt="Эхинокактус" width="300">
+                        <h3>Эхинокактус</h3>
+                        <p><i>Echinocactus grusonii</i></p>
+                        <div class="price">1200 ₽</div>
+                        <button class="btn btn-success add-to-cart" data-id="2">Добавить в корзину</button>
+                        <p><a href="item.html?type=echinocactus">Подробнее</a></p>
+                    </div>
+
+                    <!-- Товар 3: Маммиллярия -->
+                    <div class="product-card" data-category="mammillaria">
+                        <img src="https://basket-17.wbbasket.ru/vol2638/part263878/263878872/images/big/1.webp" alt="Маммиллярия" width="300" height="200">
+                        <h3>Маммиллярия</h3>
+                        <p><i>Mammillaria elongata</i></p>
+                        <div class="price">800 ₽</div>
+                        <button class="btn btn-success add-to-cart" data-id="3">Добавить в корзину</button>
+                        <p><a href="item.html?type=mammillaria">Подробнее</a></p>
+                    </div>
+
+                    <!-- Товар 4: Цереус -->
+                    <div class="product-card" data-category="cereus">
+                        <img src="https://ir.ozone.ru/s3/multimedia-i/6841358334.jpg" alt="Цереус" width="300" height="200">
+                        <h3>Цереус</h3>
+                        <p><i>Cereus repandus</i></p>
+                        <div class="price">2000 ₽</div>
+                        <button class="btn btn-success add-to-cart" data-id="4">Добавить в корзину</button>
+                        <p><a href="item.html?type=cereus">Подробнее</a></p>
+                    </div>
+
+                    <!-- Товар 5: Астрофитум -->
+                    <div class="product-card" data-category="astrophytum">
+                        <img src="https://i.pinimg.com/originals/c0/e1/ab/c0e1aba03229cda2b6ffb5ae1ffa521f.jpg" alt="Астрофитум" width="300">
+                        <h3>Астрофитум</h3>
+                        <p><i>Astrophytum asterias</i></p>
+                        <div class="price">1800 ₽</div>
+                        <button class="btn btn-success add-to-cart" data-id="5">Добавить в корзину</button>
+                        <p><a href="item.html?type=astrophytum">Подробнее</a></p>
+                    </div>
+                </td>
+
+                <td width="30%" valign="top">
+                    <div class="cart-sidebar">
+                        <h3>🛒 Корзина</h3>
+                        <div id="cart-items">
+                            <p>Корзина пуста</p>
+                        </div>
+                        <div id="cart-total">Итого: 0 ₽</div>
+                        <button id="clear-cart-btn" class="btn btn-warning">Очистить корзину</button>
+                        <button id="checkout-btn" class="btn btn-success">Оплатить</button>
+                    </div>
+                </td>
+            </tr>
+        </table>
+    </main>
+
+    <hr>
+
+    <footer>
+        <p>&copy; 2026 Все права защищены | Мир кактусов</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
